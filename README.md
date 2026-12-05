@@ -10,3 +10,4 @@ This project demonstrates Jenkins Freestyle Job integration with GitHub.
 
 ## Build Status
 Testing Jenkins manual build integration.
+Automatic Jenkins Build Test - Version 3
