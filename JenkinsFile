@@ -1,0 +1,41 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Starting Build Stage'
+                bat 'dir'
+                echo 'Build Completed Successfully'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Starting Test Stage'
+
+                bat '''
+                if not exist README.md (
+                    echo README file not found
+                    exit /b 1
+                )
+
+                findstr /C:"Jenkins Demo Project" README.md
+
+                if errorlevel 1 exit /b 1
+
+                echo Test Passed Successfully
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline Executed Successfully!'
+        }
+        failure {
+            echo 'Pipeline Failed!'
+        }
+    }
+}
